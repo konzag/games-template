@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed (CI: Semgrep rules lock, Chat 1 2026-12-29 17:20)
+- `.semgrep/rules.lock` `p/default` 1106fd1b… → bd8d20d6…. The upstream pack changed on 2026-12-29 and `rules.py verify` would fail every Security run; a Security run on the pack's update branch gave 0 findings. Signed commit; the bot's unsigned branch commit does not enter.
+
 ### Added (TEST-STANDARD v2, test pipeline 2026-11-26)
 - `docs/TEST-STANDARD.md`: TEST-STANDARD v2 for games: the five layers (PR, staging, release, prod, night / week),
   100 % of the blocking rows, tier and `safe_on_prod` per row (a game's rows default to `report`, its smoke row is
