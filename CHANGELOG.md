@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added (CI: SEMGREP-RULE-IDS, Chat 1 2026-12-31 15:25, as invoices-app #250)
+- `.semgrep/rules.ids`: the rule id + severity of every rule of the pinned pack (`<pack> <id> <severity>`, sorted; p/default 1074), ids only, no rule text (Semgrep Rules License). `rules.py update` writes it next to `rules.lock`, so the next upstream change shows in the update PR as added / removed / re-graded rules instead of one opaque checksum. `rules.py verify` refuses a `rules.ids` that does not match the pinned pack; `selftest` checks the list. `semgrep-rules-update.yml` stages `rules.ids` with the lock (same change as invoices-app #250: this workflow commits with git, so the file never goes through a command-line argument). A game made from this template keeps both files.
+
 ### Changed (CI: Semgrep rules lock, Chat 1 2026-12-29 17:20)
 - `.semgrep/rules.lock` `p/default` 1106fd1b… → bd8d20d6…. The upstream pack changed on 2026-12-29 and `rules.py verify` would fail every Security run; a Security run on the pack's update branch gave 0 findings. Signed commit; the bot's unsigned branch commit does not enter.
 
